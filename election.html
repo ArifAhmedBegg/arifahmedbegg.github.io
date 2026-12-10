@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Election Portal</title>
+<link rel="stylesheet" href="election.css">
+</head>
+<body>
+<header>
+  <p><a href="index.html">&larr; Back to website</a></p>
+  <h1>Election Portal</h1>
+  <nav><button id="tab-vote" class="on">Vote</button><button id="tab-admin">Admin</button></nav>
+  <p id="notice" class="warn"></p>
+</header>
+<main>
+<section id="vote">
+  <form id="voterForm">
+    <label>Voter password<input id="voterPass" type="password" required autocomplete="off"></label>
+    <button class="main">Enter</button> <span id="voterMsg" class="warn"></span>
+  </form>
+  <h2 id="hello"></h2>
+  <form id="ballotForm" hidden>
+    <div id="prefs"></div>
+    <button class="main">Submit vote</button> <span id="ballotMsg" class="warn"></span>
+  </form>
+  <div id="done" hidden>
+    <p><b>One more step: your vote counts only after the admin receives it.</b>
+    Download the file or copy the code, and send it to the admin.</p>
+    <textarea id="code" rows="5" readonly></textarea>
+    <button id="save" class="main">Download ballot file</button> <button id="copy">Copy code</button>
+    <p>Your receipt ID: <b id="receipt"></b> (it will appear in the result report)</p>
+  </div>
+</section>
+<section id="admin" hidden>
+  <form id="adminForm">
+    <label>Admin password<input id="adminPass" type="password" required autocomplete="off"></label>
+    <button class="main">Open admin panel</button> <span id="adminMsg" class="warn"></span>
+  </form>
+  <div id="panel" hidden>
+    <label>Upload ballot files (select all together)<input id="files" type="file" accept=".txt" multiple></label>
+    <label>...or paste ballot codes here, in the order received<textarea id="codes" rows="6"></textarea></label>
+    <label><input id="detail" type="checkbox">Include who voted for whom (confidential)</label>
+    <p><button id="count" class="main">Count votes</button> <button id="logout">Log out</button></p>
+    <div id="notes"></div>
+    <p id="exports" hidden><button id="pdf" class="main">Save as PDF</button> <button id="tex">Download LaTeX (.tex)</button></p>
+    <div id="report"></div>
+  </div>
+</section>
+</main>
+<script src="election-config.js"></script>
+<script src="election.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.5;background:#fff;color:#17202a}
+[hidden]{display:none!important}
+nav button{margin-right:6px}
+button,input,select,textarea{font:inherit;padding:9px 12px;border:1px solid #8a97a5;border-radius:6px;box-sizing:border-box}
+button{cursor:pointer;background:#fff;color:#17202a}
+button.on,button.main{background:#14365c;color:#fff;border-color:#14365c}
+input,select,textarea{width:100%;margin:4px 0 12px}
+input[type=checkbox]{width:auto;margin-right:6px}
+label{display:block}
+.warn{color:#a11}
+#report{font-family:"Latin Modern Roman","Computer Modern",Cambria,"Times New Roman",serif;margin-top:20px}
+#report h1,#report h2,.center{text-align:center}
+#report table{width:100%;border-collapse:collapse;border-top:2px solid #000;border-bottom:2px solid #000;margin:16px 0}
+#report th{border-bottom:1px solid #000}
+#report th,#report td{padding:6px;text-align:center}
+#report td:nth-child(2){text-align:left}
+.small{font-size:.85em}
+.sign{margin-top:60px;margin-bottom:0}
+@page{size:A4;margin:18mm}
+@media print{body{max-width:none;padding:0}body>*:not(main),#vote,#admin>*:not(#panel),#panel>*:not(#report){display:none!important}#admin,#panel{display:block!important}}

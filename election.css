@@ -1,20 +1,335 @@
-body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.5;background:#fff;color:#17202a}
-[hidden]{display:none!important}
-nav button{margin-right:6px}
-button,input,select,textarea{font:inherit;padding:9px 12px;border:1px solid #8a97a5;border-radius:6px;box-sizing:border-box}
-button{cursor:pointer;background:#fff;color:#17202a}
-button.on,button.main{background:#14365c;color:#fff;border-color:#14365c}
-input,select,textarea{width:100%;margin:4px 0 12px}
-input[type=checkbox]{width:auto;margin-right:6px}
-label{display:block}
-.warn{color:#a11}
-#report{font-family:"Latin Modern Roman","Computer Modern",Cambria,"Times New Roman",serif;margin-top:20px}
-#report h1,#report h2,.center{text-align:center}
-#report table{width:100%;border-collapse:collapse;border-top:2px solid #000;border-bottom:2px solid #000;margin:16px 0}
-#report th{border-bottom:1px solid #000}
-#report th,#report td{padding:6px;text-align:center}
-#report td:nth-child(2){text-align:left}
-.small{font-size:.85em}
-.sign{margin-top:60px;margin-bottom:0}
-@page{size:A4;margin:18mm}
-@media print{body{max-width:none;padding:0}body>*:not(main),#vote,#admin>*:not(#panel),#panel>*:not(#report){display:none!important}#admin,#panel{display:block!important}}
+
+/* =========================================
+   GENERAL PAGE STYLING
+   ========================================= */
+
+body {
+    font-family: system-ui, sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px;
+    line-height: 1.5;
+    background: #fff;
+    color: #17202a;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   HEADER AND NAVIGATION
+   ========================================= */
+
+header {
+    margin-bottom: 24px;
+}
+
+nav {
+    margin: 16px 0;
+}
+
+nav button {
+    margin-right: 6px;
+}
+
+section {
+    margin-top: 20px;
+}
+
+/* =========================================
+   BUTTONS, INPUTS AND FORMS
+   ========================================= */
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    padding: 9px 12px;
+    border: 1px solid #8a97a5;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+button {
+    cursor: pointer;
+    background: #fff;
+    color: #17202a;
+    margin: 4px 4px 4px 0;
+}
+
+button.on,
+button.main {
+    background: #14365c;
+    color: #fff;
+    border-color: #14365c;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    margin: 4px 0 12px;
+}
+
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 6px;
+}
+
+label {
+    display: block;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* =========================================
+   MESSAGES AND NOTIFICATIONS
+   ========================================= */
+
+.warn {
+    color: #a11;
+}
+
+.small {
+    font-size: 0.85em;
+}
+
+/* =========================================
+   VOTING SECTION
+   ========================================= */
+
+#prefs {
+    margin: 20px 0;
+}
+
+#prefs label {
+    margin-bottom: 12px;
+}
+
+#done {
+    margin-top: 24px;
+    padding: 16px;
+    border: 1px solid #cbd5df;
+    border-radius: 8px;
+}
+
+#done textarea {
+    min-height: 100px;
+}
+
+/* =========================================
+   ADMIN SECTION
+   ========================================= */
+
+#notes {
+    margin: 16px 0;
+    line-height: 1.7;
+}
+
+#exports {
+    margin: 16px 0;
+}
+
+/* =========================================
+   ELECTION REPORT
+   ========================================= */
+
+#report {
+    font-family:
+        "Latin Modern Roman",
+        "Computer Modern",
+        Cambria,
+        "Times New Roman",
+        serif;
+
+    margin-top: 20px;
+    overflow-wrap: anywhere;
+}
+
+#report h1,
+#report h2,
+#report .center {
+    text-align: center;
+}
+
+#report table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 2px solid #000;
+    border-bottom: 2px solid #000;
+    margin: 16px 0;
+}
+
+#report th {
+    border-bottom: 1px solid #000;
+}
+
+#report th,
+#report td {
+    padding: 6px;
+    text-align: center;
+}
+
+#report td:nth-child(2) {
+    text-align: left;
+}
+
+/* =========================================
+   PIE CHARTS
+   ========================================= */
+
+#report .chart-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin: 24px 0;
+}
+
+#report .chart {
+    max-width: 320px;
+    text-align: center;
+}
+
+#report svg {
+    display: block;
+    width: 220px;
+    height: 220px;
+    margin: 12px auto;
+}
+
+#report .legend {
+    font-family: system-ui, sans-serif;
+    font-size: 0.85em;
+    text-align: left;
+}
+
+#report .legend-item {
+    margin: 5px 0;
+}
+
+/* =========================================
+   SIGNATURE / APPROVAL
+   ========================================= */
+
+.sign {
+    margin-top: 60px;
+    margin-bottom: 0;
+}
+
+/* =========================================
+   PAGE SETTINGS
+   ========================================= */
+
+@page {
+    size: A4;
+    margin: 18mm;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media screen and (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    button {
+        max-width: 100%;
+    }
+
+    #report table {
+        font-size: 0.75em;
+    }
+
+    #report th,
+    #report td {
+        padding: 4px 2px;
+    }
+
+    #report .chart-container {
+        gap: 16px;
+    }
+}
+
+/* =========================================
+   PRINT / SAVE AS PDF
+   ========================================= */
+
+@media print {
+
+    body {
+        max-width: none;
+        padding: 0;
+        background: white;
+        color: black;
+    }
+
+    /* Hide everything initially */
+    body > * {
+        display: none !important;
+    }
+
+    /* Display the report hierarchy */
+    main,
+    #admin,
+    #panel,
+    #report {
+        display: block !important;
+    }
+
+    /* Hide voting and admin controls */
+    #vote,
+    #adminForm,
+    #panel > *:not(#report) {
+        display: none !important;
+    }
+
+    /* Report formatting */
+    #report {
+        margin: 0;
+        overflow: visible;
+    }
+
+    #report h1,
+    #report h2 {
+        text-align: center;
+    }
+
+    #report table {
+        width: 100%;
+        font-size: 9pt;
+    }
+
+    /* Keep charts and tables together */
+    #report table,
+    #report .chart-container,
+    #report .chart {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    /* Preserve chart colours in PDF */
+    #report svg {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    /* Hide interactive controls */
+    button,
+    input,
+    textarea,
+    select {
+        display: none !important;
+    }
+}
